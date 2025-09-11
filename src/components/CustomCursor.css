@@ -1,0 +1,174 @@
+/* Technology-Themed Cursor Effects */
+
+.cursor-container {
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Technology Grid Pattern */
+.tech-grid {
+  position: fixed;
+  width: 100px;
+  height: 100px;
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0.3;
+  background-image: 
+    linear-gradient(rgba(255, 107, 53, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 107, 53, 0.2) 1px, transparent 1px);
+  background-size: 10px 10px;
+  animation: gridPulse 2s ease-in-out infinite;
+}
+
+/* Circuit Board Pattern */
+.circuit-pattern {
+  position: fixed;
+  width: 150px;
+  height: 150px;
+  pointer-events: none;
+  z-index: 9996;
+  opacity: 0.2;
+  background-image: 
+    radial-gradient(circle at 25px 25px, rgba(255, 107, 53, 0.3) 2px, transparent 2px),
+    radial-gradient(circle at 75px 75px, rgba(255, 107, 53, 0.3) 2px, transparent 2px),
+    linear-gradient(45deg, rgba(255, 107, 53, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px, 50px 50px, 20px 20px;
+  animation: circuitFlow 3s linear infinite;
+}
+
+/* Data Flow Particles */
+.data-particle {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background: var(--primary-orange);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  box-shadow: 0 0 6px var(--primary-orange);
+  animation: particleFloat 0.5s ease-out forwards;
+}
+
+/* Main Technology Cursor */
+.tech-cursor {
+  position: fixed;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--primary-orange);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 9999;
+  transition: all 0.2s ease;
+  background: rgba(255, 107, 53, 0.1);
+  box-shadow: 
+    0 0 10px rgba(255, 107, 53, 0.5),
+    inset 0 0 5px rgba(255, 107, 53, 0.2);
+  transform: rotate(45deg);
+}
+
+.tech-cursor::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  background: var(--primary-orange);
+  border-radius: 50%;
+  animation: corePulse 1.5s ease-in-out infinite;
+}
+
+.tech-cursor.hovering {
+  width: 32px;
+  height: 32px;
+  border-color: #ff8b35;
+  background: rgba(255, 139, 53, 0.2);
+  box-shadow: 
+    0 0 15px rgba(255, 139, 53, 0.7),
+    0 0 25px rgba(255, 139, 53, 0.4),
+    inset 0 0 10px rgba(255, 139, 53, 0.3);
+  border-radius: 4px;
+}
+
+.tech-cursor.clicking {
+  width: 12px;
+  height: 12px;
+  border-width: 3px;
+  background: rgba(255, 107, 53, 0.4);
+  box-shadow: 
+    0 0 20px var(--primary-orange),
+    0 0 35px var(--primary-orange);
+  animation: clickPulse 0.3s ease-out;
+}
+
+/* Animations */
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes circuitFlow {
+  0% { 
+    background-position: 0 0, 0 0, 0 0; 
+  }
+  100% { 
+    background-position: 50px 50px, -50px -50px, 20px 20px; 
+  }
+}
+
+@keyframes particleFloat {
+  0% { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+  100% { 
+    opacity: 0; 
+    transform: scale(0.3); 
+  }
+}
+
+@keyframes corePulse {
+  0%, 100% { 
+    opacity: 0.8; 
+    transform: translate(-50%, -50%) scale(1); 
+  }
+  50% { 
+    opacity: 1; 
+    transform: translate(-50%, -50%) scale(1.5); 
+  }
+}
+
+@keyframes clickPulse {
+  0% { 
+    transform: rotate(45deg) scale(1); 
+  }
+  50% { 
+    transform: rotate(45deg) scale(0.8); 
+  }
+  100% { 
+    transform: rotate(45deg) scale(1); 
+  }
+}
+
+/* Hide cursor on touch devices */
+@media (hover: none) {
+  .cursor-container,
+  .tech-grid,
+  .circuit-pattern,
+  .data-particle,
+  .tech-cursor {
+    display: none;
+  }
+}
+
+/* Disable on mobile */
+@media screen and (max-width: 768px) {
+  .cursor-container,
+  .tech-grid,
+  .circuit-pattern,
+  .data-particle,
+  .tech-cursor {
+    display: none;
+  }
+}
